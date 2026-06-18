@@ -1,0 +1,85 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  font-family: 'Trebuchet MS', 'Verdana', sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+  color: #f8fafc;
+  background: #050913;
+
+  font-synthesis: none;
+  text-rendering: geometricPrecision;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+@layer base {
+  body {
+    @apply text-slate-100;
+  }
+}
+
+@layer components {
+  .font-display {
+    font-family: 'Courier New', 'Lucida Console', monospace;
+  }
+
+  .pixel-panel {
+    @apply border-2 border-slate-800 shadow-[0_0_0_2px_rgba(15,23,42,0.66),0_22px_70px_rgba(2,6,23,0.42)];
+    background-color: rgba(2, 6, 23, 0.78);
+    backdrop-filter: blur(6px);
+  }
+
+  .pixel-button {
+    @apply border-2 border-cyan-200 px-5 py-3 font-display text-sm uppercase tracking-[0.24em] text-cyan-50 transition hover:-translate-y-[2px];
+    background-color: rgba(103, 232, 249, 0.15);
+    box-shadow: 0 0 0 2px rgba(34, 211, 238, 0.18) inset, 0 12px 24px rgba(34, 211, 238, 0.18);
+  }
+
+  .pixel-button:hover {
+    background-color: rgba(103, 232, 249, 0.25);
+  }
+
+  .pixel-button:active {
+    transform: translateY(1px);
+  }
+
+  .scanlines::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image: linear-gradient(
+      to bottom,
+      rgba(255, 255, 255, 0.02) 0,
+      rgba(255, 255, 255, 0.02) 1px,
+      transparent 1px,
+      transparent 4px
+    );
+    opacity: 0.35;
+  }
+}
